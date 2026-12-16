@@ -29,7 +29,11 @@ android {
 
 dependencies {
     implementation 'androidx.appcompat:appcompat:1.7.0'
-    implementation 'androidx.webkit:webkit:1.11.0'
+
+    // Keep the Kotlin runtime on one line: transitive androidx artifacts pull
+    // old kotlin-stdlib-jdk7/jdk8 modules that duplicate classes in stdlib.
+    implementation platform('org.jetbrains.kotlin:kotlin-bom:1.9.24')
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib:1.9.24'
 }
 
 // The web app lives in ../web and is the single source of truth.
