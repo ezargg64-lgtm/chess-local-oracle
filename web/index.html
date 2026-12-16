@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#14161a">
+<title>Chess Assist Mobile</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">♞</span>
+      <span class="title">Chess Assist</span>
+      <span class="badge" id="engineBadge">engine…</span>
+    </div>
+    <button class="icon-btn" id="settingsBtn" aria-label="Settings">⚙</button>
+  </header>
+
+  <section class="evalwrap">
+    <div class="evalbar"><div class="evalfill" id="evalFill"></div></div>
+    <div class="evaltext" id="evalText">0.00</div>
+  </section>
+
+  <section class="boardwrap">
+    <div class="board" id="board"></div>
+    <div class="overlay" id="overlay"></div>
+  </section>
+
+  <section class="statusline">
+    <span id="turnDot" class="turn-dot w"></span>
+    <span id="statusText">White to move</span>
+    <span class="spacer"></span>
+    <button class="mini-btn" id="flipBtn">⇅ Flip</button>
+  </section>
+
+  <section class="lines" id="lines"></section>
+
+  <section class="controls">
+    <button class="ctl primary" id="hintBtn">💡 Hint</button>
+    <button class="ctl" id="playBtn">▶ Best</button>
+    <button class="ctl" id="undoBtn">↶ Undo</button>
+    <button class="ctl" id="resetBtn">⟲ New</button>
+  </section>
+
+  <section class="movelist">
+    <div class="movelist-head">
+      <span>Moves</span>
+      <div class="navbtns">
+        <button class="mini-btn" id="prevBtn">‹</button>
+        <button class="mini-btn" id="nextBtn">›</button>
+      </div>
+    </div>
+    <div class="moves" id="moves"></div>
+  </section>
+</div>
+
+<!-- Settings sheet -->
+<div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-head">
+    <span>Settings</span>
+    <button class="icon-btn" id="sheetClose">✕</button>
+  </div>
+  <div class="sheet-body">
+    <label class="field">
+      <span>Strength <b id="skillVal">Max</b></span>
+      <input type="range" id="skill" min="0" max="20" value="20">
+    </label>
+    <label class="field">
+      <span>Search time <b id="movetimeVal">800 ms</b></span>
+      <input type="range" id="movetime" min="200" max="5000" step="100" value="800">
+    </label>
+    <label class="field">
+      <span>Lines (MultiPV) <b id="linesVal">3</b></span>
+      <input type="range" id="linesCount" min="1" max="5" value="3">
+    </label>
+    <label class="field toggle">
+      <span>Show arrows</span>
+      <input type="checkbox" id="showArrows" checked>
+    </label>
+    <label class="field toggle">
+      <span>Speak best move</span>
+      <input type="checkbox" id="speakMove">
+    </label>
+    <div class="field">
+      <span>Position (FEN)</span>
+      <div class="row">
+        <input type="text" id="fenInput" spellcheck="false" autocapitalize="off">
+        <button class="mini-btn" id="loadFen">Load</button>
+      </div>
+    </div>
+    <div class="field">
+      <span>Game (PGN)</span>
+      <textarea id="pgnBox" rows="4" spellcheck="false" placeholder="Paste PGN here…"></textarea>
+      <div class="row">
+        <button class="mini-btn" id="loadPgn">Load PGN</button>
+        <button class="mini-btn" id="copyPgn">Copy PGN</button>
+        <button class="mini-btn" id="copyFen">Copy FEN</button>
+      </div>
+    </div>
+    <div class="field">
+      <span>Legal moves (debug)</span>
+      <div class="row">
+        <button class="mini-btn" id="selfTest">Run self-test</button>
+      </div>
+      <div class="selftest" id="selfTestOut"></div>
+    </div>
+  </div>
+</div>
+
+<canvas id="arrowLayer" width="360" height="360"></canvas>
+
+<script src="chess.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
