@@ -1,0 +1,54 @@
+plugins {
+    id 'com.android.application' version '8.5.2'
+}
+
+android {
+    namespace 'net.chessassist.mobile'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "net.chessassist.mobile"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.webkit:webkit:1.11.0'
+}
+
+// The web app lives in ../web and is the single source of truth.
+// Copy it into the APK assets at build time so nothing has to be duplicated
+// in the repository (and CI gets the assets without a separate sync step).
+def webSrc = rootProject.file('web')
+def webDst = file("$buildDir/webAssets/web")
+
+tasks.register('syncWebAssets', Copy) {
+    from webSrc
+    into webDst
+    // server.js is only for local development.
+    exclude 'server.js'
+}
+
+android.sourceSets.main.assets.srcDirs += file("$buildDir/webAssets")
+
+tasks.configureEach { task ->
+    if (task.name.startsWith('merge') && task.name.endsWith('Assets')) {
+        task.dependsOn 'syncWebAssets'
+    }
+}
