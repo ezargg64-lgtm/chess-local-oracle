@@ -18,8 +18,16 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      # ubuntu-latest runners already have the Android SDK installed.
+      # android-actions/setup-android@v3 fails on this image because the
+      # preinstalled sdkmanager version does not match, so it is not used.
+      - name: Accept Android SDK licenses
+        run: |
+          ANDROID_HOME=${ANDROID_HOME:-$ANDROID_SDK_ROOT}
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+          echo "platforms;android-34" | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install 2>&1 | tail -5 || true
 
       - name: Cache Gradle
         uses: actions/cache@v4
